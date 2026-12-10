@@ -19,7 +19,7 @@ The simulation generates statistics, tables, figures, and optional videos that c
 The following software is required to run the simulation:
 
 - Python 3.12
-- Anaconda or Miniconda (recommended as this code was run on Apple silicon)
+- Anaconda or Miniconda (recommended)
 - Bash (for running simulations in parallel)
 
 The required external libraries and software dependencies are:
@@ -63,13 +63,7 @@ If installing the dependencies manually, FFmpeg must also be installed separatel
 
 **IMPORTANT: Before beginning a new set of simulations, ensure that all previous simulation results and generated results directories have been removed from the project directory and its subdirectories.**
 
-The results processing script searches through the project directory and its subdirectories for simulation output files. If results from previous experiments are present, they may be unintentionally combined with the newly generated results, producing incorrect or misleading statistics and figures.
-
-Previous results should be moved to a separate directory outside the project directory or deleted if they are no longer required.
-
-The original simulation results provided under the Releases section should not be extracted into the project directory when conducting new experiments.
-
-Do not remove the Python scripts, environment configuration, Bash script, or trained MAPPO model files if you want everything to run correctly.
+The results processing script searches through the project directory and its subdirectories for simulation output files. If results from previous experiments are present, they may be unintentionally combined with the newly generated results, producing incorrect or misleading statistics and figures. Previous results should be moved to a separate directory outside the project directory or deleted if they are no longer required. The original simulation results provided under the Releases section should not be extracted into the project directory when conducting new experiments. Do not remove the Python scripts, environment configuration, Bash script, or trained MAPPO model files if you want everything to run correctly.
 
 ## 4. Running an Individual Simulation
 
@@ -112,9 +106,7 @@ The available arguments and their default values can also be viewed using:
 python main.py --help
 ```
 
-The current MAPPO implementation generates messes according to the specified mess frequency and does not enforce the mess-count limit. When comparing policies, the mess-count limit should therefore be sufficiently large to avoid restricting mess generation in the heuristic policies.
-
-The simulation automatically creates an output directory containing the simulation parameters in its name. All corresponding results, figures, and optional videos are exported to this directory.
+The current MAPPO implementation generates messes according to the specified mess frequency and does not enforce the mess-count limit. When comparing policies, the mess-count limit should therefore be sufficiently large to avoid restricting mess generation in the heuristic policies. The simulation automatically creates an output directory containing the simulation parameters in its name. All corresponding results, figures, and optional videos are exported to this directory.
 
 ## 5. MAPPO Models and Training
 
@@ -123,9 +115,7 @@ Two trained MAPPO models are included in the repository:
 - `mappo_best.pt`: The best performing model identified during training.
 - `mappo_model.pt`: The model obtained at the end of the training process.
 
-Both model files must remain in the same directory as the Python scripts to run the complete simulation.
-
-Retraining is not necessary when using the provided models.
+Both model files must remain in the same directory as the Python scripts to run the complete simulation. Retraining is not necessary when using the provided models.
 
 If the user wishes to train the MAPPO models from scratch, execute:
 
@@ -133,11 +123,7 @@ If the user wishes to train the MAPPO models from scratch, execute:
 python train.py
 ```
 
-The training configuration can be modified within `train.py`, while the MAPPO architecture and training hyperparameters can be modified within `mappo.py`.
-
-The provided training script trains the models over 1,000 episodes.
-
-Changes to the number of agents or the neural network architecture will require retraining the models.
+The training configuration can be modified within `train.py`, while the MAPPO architecture and training hyperparameters can be modified within `mappo.py`. The provided training script trains the models over 1,000 episodes. Changes to the number of agents or the neural network architecture will require retraining the models.
 
 ## 6. Running Simulations in Parallel
 
@@ -252,11 +238,7 @@ Once all simulation trials have been completed, the results can be combined and 
 python make_all_results.py
 ```
 
-If the Bash script already executes this command automatically after completing all simulations, it does not need to be executed again.
-
-The results processing script searches the project directory and its subdirectories for simulation results, combines the individual datasets, computes summary statistics, and generates the final figures.
-
-The results are exported to a new timestamped directory.
+If the Bash script already executes this command automatically after completing all simulations, which it should, it does not need to be executed again. The results processing script searches the project directory and its subdirectories for simulation results, combines the individual datasets, computes summary statistics, and generates the final figures. The results are exported to a new timestamped directory.
 
 The following performance metrics are evaluated:
 
@@ -297,15 +279,7 @@ The following performance metrics are evaluated:
 
 ## 9. Original Simulation Results
 
-The original simulation results, generated tables, figures, and run history are provided separately in the `results_and_run_history.zip` archive.
-
-The archive is available under the [Releases](https://github.com/milsbeary/COMP5801G-Course-Project/releases) section of this GitHub repository.
-
-These results are provided to facilitate reproducibility and further analysis without requiring the user to rerun all simulation trials.
-
-The original results are not included directly in the main repository due to their file size of ~300MBs.
-
-When downloading and extracting the results archive, as repeating even more, it is recommended that the contents be stored in a separate directory outside the project directory to prevent interference with newly generated simulation results.
+The original simulation results, generated tables, figures, and run history are provided separately in the `results_and_run_history.zip` archive. The archive is available under the [Releases](https://github.com/milsbeary/COMP5801G-Course-Project/releases) section of this GitHub repository. These results are provided to facilitate reproducibility and further analysis without requiring the user to rerun all simulation trials. The original results are not included directly in the main repository due to their file size of ~300MBs. When downloading and extracting the results archive, as repeating even more, it is recommended that the contents be stored in a separate directory outside the project directory to prevent interference with newly generated simulation results.
 
 ## 10. Quick Start
 
