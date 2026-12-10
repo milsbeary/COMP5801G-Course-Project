@@ -2,9 +2,7 @@
 
 ## Overview
 
-This project investigates the application of Multi-Agent Reinforcement Learning (MARL) to the problem of maintaining cleanliness within a simulated shopping mall. The environment consists of cleaning robots and surveillance drones that work to identify and clean randomly generated messes.
-
-Five control policies are implemented and evaluated:
+This project investigates the application of Multi-Agent Reinforcement Learning (MARL) to the problem of maintaining cleanliness within a simulated shopping mall. The environment consists of cleaning robots and surveillance drones that work to identify and clean randomly generated messes. Five control policies are implemented and evaluated:
 
 - Random Action Policy (Control Based Baseline)
 - Simple Control Policy (Control Based Baseline)
@@ -35,11 +33,7 @@ The required external libraries and software dependencies are:
 
 ## 2. Environment Setup
 
-Download or clone the repository onto your local computer. Open a terminal and navigate to the directory containing the Python scripts.
-
-An `environment.yml` file containing the required dependencies is provided.
-
-Create the Conda environment using:
+Download or clone the repository onto your local computer. Open a terminal and navigate to the directory containing the Python scripts. An `environment.yml` file containing the required dependencies is provided. Create the Conda environment using:
 
 ```bash
 conda env create -f environment.yml
@@ -67,9 +61,7 @@ The results processing script searches through the project directory and its sub
 
 ## 4. Running an Individual Simulation
 
-The `main.py` script runs all five control policies for a specified set of simulation parameters.
-
-To run a simulation using the default parameters, execute:
+The `main.py` script runs all five control policies for a specified set of simulation parameters. To run a simulation using the default parameters, execute:
 
 ```bash
 python main.py
@@ -115,9 +107,7 @@ Two trained MAPPO models are included in the repository:
 - `mappo_best.pt`: The best performing model identified during training.
 - `mappo_model.pt`: The model obtained at the end of the training process.
 
-Both model files must remain in the same directory as the Python scripts to run the complete simulation. Retraining is not necessary when using the provided models.
-
-If the user wishes to train the MAPPO models from scratch, execute:
+Both model files must remain in the same directory as the Python scripts to run the complete simulation. Retraining is not necessary when using the provided models. If the user wishes to train the MAPPO models from scratch, execute:
 
 ```bash
 python train.py
@@ -127,9 +117,7 @@ The training configuration can be modified within `train.py`, while the MAPPO ar
 
 ## 6. Running Simulations in Parallel
 
-The `run_all.sh` Bash script allows multiple independent simulation trials to be executed in parallel using different random seeds.
-
-Before executing the Bash script, ensure that the Conda environment has been activated and that all previous simulation results have been removed from the project directory.
+The `run_all.sh` Bash script allows multiple independent simulation trials to be executed in parallel using different random seeds. Before executing the Bash script, ensure that the Conda environment has been activated and that all previous simulation results have been removed from the project directory.
 
 ```bash
 conda activate marl_simulation
@@ -155,9 +143,7 @@ It can then be executed using:
 
 ### 6.1 Parallel Simulation Configuration
 
-The simulation parameters and parallel execution settings can be modified near the top of the `run_all.sh` script.
-
-The configuration is as follows:
+The simulation parameters and parallel execution settings can be modified near the top of the `run_all.sh` script. The configuration is as follows:
 
 ```bash
 TIMESTEPS=1500
@@ -165,7 +151,6 @@ NUM_ROBOTS=3
 NUM_DRONES=3
 MESS_FREQUENCY=10
 MESS_COUNT=200
-
 NUM_SEEDS=72
 MAX_JOBS=8
 ```
@@ -182,17 +167,11 @@ The configuration parameters are described below.
 | `NUM_SEEDS` | Total number of independent simulation trials |
 | `MAX_JOBS` | Maximum number of simulation trials running simultaneously |
 
-Each simulation trial evaluates all five control policies.
-
-The provided configuration executes 72 independent simulation trials, with a maximum of eight trials running simultaneously. 
+Each simulation trial evaluates all five control policies. The provided configuration executes 72 independent simulation trials, with a maximum of eight trials running simultaneously. 
 
 ### 6.2 Adjusting Parallel Execution
 
-The number of simultaneous simulations should be adjusted according to the available computational resources of the computer.
-
-To change the number of simulations running simultaneously, open `run_all.sh` in a text editor and modify the `MAX_JOBS` variable.
-
-For example, to run four simulations simultaneously:
+The number of simultaneous simulations should be adjusted according to the available computational resources of the computer. To change the number of simulations running simultaneously, open `run_all.sh` in a text editor and modify the `MAX_JOBS` variable. For example, to run four simulations simultaneously:
 
 ```bash
 MAX_JOBS=4
@@ -212,11 +191,7 @@ Suggested starting configurations are:
 | Standard laptop or desktop | 4 to 8 |
 | High performance workstation | 8 or more |
 
-These values are general recommendations. **The optimal number of simultaneous simulations depends on the available CPU cores, memory, and computational resources you have access to**.
-
-Increasing `MAX_JOBS` may reduce the total execution time. However, running too many simulations simultaneously may reduce performance or exhaust available system memory.
-
-The total number of independent simulation trials can be changed by modifying `NUM_SEEDS`. For example, to conduct 24 independent trials:
+These values are general recommendations. **The optimal number of simultaneous simulations depends on the available CPU cores, memory, and computational resources you have access to**. Increasing `MAX_JOBS` may reduce the total execution time. However, running too many simulations simultaneously may reduce performance or exhaust available system memory. The total number of independent simulation trials can be changed by modifying `NUM_SEEDS`. For example, to conduct 24 independent trials:
 
 ```bash
 NUM_SEEDS=24
@@ -238,9 +213,7 @@ Once all simulation trials have been completed, the results can be combined and 
 python make_all_results.py
 ```
 
-If the Bash script already executes this command automatically after completing all simulations, which it should, it does not need to be executed again. The results processing script searches the project directory and its subdirectories for simulation results, combines the individual datasets, computes summary statistics, and generates the final figures. The results are exported to a new timestamped directory.
-
-The following performance metrics are evaluated:
+If the Bash script already executes this command automatically after completing all simulations, which it should, it does not need to be executed again. The results processing script searches the project directory and its subdirectories for simulation results, combines the individual datasets, computes summary statistics, and generates the final figures. The results are exported to a new timestamped directory. The following performance metrics are evaluated:
 
 - Total number of messes cleaned.
 - Total number of messes remaining at the end of the simulation.
@@ -297,9 +270,7 @@ The corresponding terminal commands are:
 ```bash
 conda env create -f environment.yml
 conda activate marl_simulation
-
 bash run_all.sh
-
 python make_all_results.py
 ```
 
