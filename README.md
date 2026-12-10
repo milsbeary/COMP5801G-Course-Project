@@ -106,7 +106,7 @@ The available arguments and their default values can also be viewed using:
 python main.py --help
 ```
 
-The current MAPPO implementation generates messes according to the specified mess frequency and does not enforce the mess-count limit. When comparing policies, the mess-count limit should therefore be sufficiently large to avoid restricting mess generation in the heuristic policies. The simulation automatically creates an output directory containing the simulation parameters in its name. All corresponding results, figures, and optional videos are exported to this directory.
+The current MAPPO implementation generates messes according to the specified mess frequency and does not enforce the mess count limit. When comparing policies, the mess count limit should therefore be sufficiently large to avoid restricting mess generation in the heuristic policies. The simulation automatically creates an output directory containing the simulation parameters in its name. All corresponding results, figures, and optional videos are exported to this directory.
 
 ## 5. MAPPO Models and Training
 
