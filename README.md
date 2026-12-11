@@ -18,9 +18,6 @@ The following software is required to run the simulation:
 
 - Python 3.12
 - Anaconda or Miniconda (recommended)
-
-It is also heavily recomended that you use the following:
-
 - Bash (for executing scripts and running simulations in parallel)
 
 The required external libraries and software dependencies are:
@@ -60,7 +57,7 @@ If installing the dependencies manually, FFmpeg must also be installed separatel
 
 **IMPORTANT: Before beginning a new set of simulations, ensure that all previous simulation results and generated results directories have been removed from the project directory and its subdirectories.**
 
-The results processing script searches through the project directory and its subdirectories for simulation output files. If results from previous experiments are present, they may be unintentionally combined with the newly generated results, producing incorrect or misleading statistics and figures. Previous results should be moved to a separate directory outside the project directory or deleted if they are no longer required. The original simulation results provided under the Releases section should not be extracted into the project directory when conducting new experiments. Do not remove the Python scripts, environment configuration, Bash script, or trained MAPPO model files if you want everything to run correctly.
+The results processing script searches through the project directory and its subdirectories for simulation output files. If results from previous experiments are present, they may be unintentionally combined with the newly generated results, producing incorrect or misleading statistics and figures. Previous results should be moved to a separate directory outside the project directory or deleted if they are no longer required. The original simulation results provided under the Releases section should not be extracted into the project directory when conducting new experiments. Do not remove the Python scripts, environment configuration, Bash script, or trained MAPPO model files if you want everything to run as intended.
 
 ## 4. Running an Individual Simulation
 
@@ -116,7 +113,7 @@ Both model files must remain in the same directory as the Python scripts to run 
 python train.py
 ```
 
-The training configuration can be modified within `train.py`, while the MAPPO architecture and training hyperparameters can be modified within `mappo.py`. The provided training script trains the models over 1,000 episodes. Changes to the number of agents or the neural network architecture will require retraining the models.
+The training configuration can be modified within `train.py`, while the MAPPO architecture and training hyperparameters can be modified within `mappo.py`. The provided training script trains the models over 1,000 episodes. Changes to the number of agents or the neural network architecture will require retraining the models for optimal policy performance.
 
 ## 6. Running Simulations in Parallel
 
@@ -200,7 +197,7 @@ These values are general recommendations. **The optimal number of simultaneous s
 NUM_SEEDS=24
 ```
 
-To optimize for speed and maximal time steps, its recommended that video generation is disabled when conducting large numbers of parallel simulation trials. This can be done by ensuring that the call to `main.py` within the Bash script contains:
+To optimize for speed and momory, its recommended that video generation is disabled when conducting large numbers of parallel simulation trials. This can be done by ensuring that the call to `main.py` within the Bash script contains:
 
 ```bash
 --gen-video 0
@@ -216,7 +213,7 @@ Once all simulation trials have been completed, the results can be combined and 
 python make_all_results.py
 ```
 
-If the Bash script already executes this command automatically after completing all simulations, which it should, it does not need to be executed again. The results processing script searches the project directory and its subdirectories for simulation results, combines the individual datasets, computes summary statistics, and generates the final figures. The results are exported to a new timestamped directory. The following performance metrics are evaluated:
+The Bash script already executes this command automatically after completing all simulations so it does not need to be executed again if the simulations are from `run_all.sh`. The results processing script searches the project directory and its subdirectories for simulation results, combines the individual datasets, computes summary statistics, and generates the final figures. The results are exported to a new timestamped directory. The following performance metrics are evaluated:
 
 - Total number of messes cleaned.
 - Total number of messes remaining at the end of the simulation.
@@ -264,9 +261,9 @@ To reproduce the simulation experiments:
 1. Download or clone the repository.
 2. Ensure that no previous simulation results are present in the project directory (one more time baby).
 3. Create and activate the Conda environment.
-4. Adjust the parallel execution settings in `run_all.sh` according to the available computational resources.
-5. Execute the parallel simulations.
-6. Generate the final results if they are not generated automatically (though they should be).
+4. Adjust the parallel execution settings in `run_all.sh` according to your available computational resources.
+5. Execute the parallel simulations by executing `run_all.sh`.
+6. Check final results.
 
 The corresponding terminal commands are:
 
@@ -274,10 +271,9 @@ The corresponding terminal commands are:
 conda env create -f environment.yml
 conda activate marl_simulation
 bash run_all.sh
-python make_all_results.py
 ```
 
-The trained MAPPO models are included in the repository, so additional training is not required.
+The trained MAPPO models are included in the repository as previously mentioned, so additional training is not required to run the simulation straight from the repo.
 
 ## Authors
 
