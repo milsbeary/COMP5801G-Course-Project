@@ -18,7 +18,10 @@ The following software is required to run the simulation:
 
 - Python 3.12
 - Anaconda or Miniconda (recommended)
-- Bash (for running simulations in parallel)
+
+It is also heavily recomended that you use the following:
+
+- Bash (for executing scripts and running simulations in parallel)
 
 The required external libraries and software dependencies are:
 
