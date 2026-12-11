@@ -1,4 +1,3 @@
-#Define the shared robot class
 #last modified by christer henrysson 11/27/2026
 
 import numpy as np
