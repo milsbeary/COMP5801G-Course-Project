@@ -1,3 +1,6 @@
+#Define the shared robot class
+#last modified by christer henrysson 11/27/2026
+
 import numpy as np
 from mall_wing_left import build_mall_wing_left
 from mess_generators import random_mess_generator
